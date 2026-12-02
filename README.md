@@ -2,6 +2,13 @@
 
 A question-answering system over internal company documents where a person can only get answers built from documents they are allowed to read.
 
+[![CI](https://github.com/pramodganar/permission-aware-enterprise-knowledge-system/actions/workflows/ci.yml/badge.svg)](https://github.com/pramodganar/permission-aware-enterprise-knowledge-system/actions/workflows/ci.yml)
+[![Docker](https://github.com/pramodganar/permission-aware-enterprise-knowledge-system/actions/workflows/docker.yml/badge.svg)](https://github.com/pramodganar/permission-aware-enterprise-knowledge-system/actions/workflows/docker.yml)
+[![Live demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://permission-aware-enterprise-knowledge-system-ij67laxbihrkmrqfw.streamlit.app/)
+![Python 3.11](https://img.shields.io/badge/python-3.11-blue)
+![Tests: 3,700+](https://img.shields.io/badge/tests-3%2C700%2B-brightgreen)
+![Coverage ~99%](https://img.shields.io/badge/coverage-~99%25-brightgreen)
+
 Most RAG examples put every document into one vector index, so the only thing between a sales employee and the executive pay policy is a line in the prompt asking the model not to tell. That isn't a security control: the model can be talked round, and it can't unsee what's in its context. Here, permissions are decided by ordinary code, from the database, before anything reaches the model. The model never sees what the person may not read, so there is nothing for it to leak.
 
 The setting is AcmeCorp, a fictional company I wrote for this project: seven departments, nine people, seventeen documents in PDF, Word and text. None of it is real.
@@ -16,6 +23,25 @@ Ask **"How are executive bonuses calculated?"** as two people:
 - **Grace**, an executive, gets the formula, citing the document it came from.
 
 Same question, same code, same model. The difference is decided before the model runs. The question is recorded in the audit trail either way.
+
+## Quick start
+
+With Docker:
+
+```
+python -m scripts.make_secrets
+docker compose up --build
+```
+
+The first start seeds the fictional company and builds the index. The UI is then at http://127.0.0.1:8501. Sign in as any AcmeCorp person, for example `david@acmecorp.example`, with the password in `secrets/seed_password`. No model is set by default, so search works and answers need one ([choosing a model](#choosing-a-model)).
+
+Without Docker, see [Setup](#setup) below, then:
+
+```
+python -m scripts.seed
+python -m scripts.index build
+python -m scripts.run
+```
 
 ## Status
 
@@ -91,25 +117,6 @@ Once the checks worked, I asked whether there was a way round them ([security](d
 - The audit trail is tamper-evident, not tamper-proof. Deleting the newest records shows only in the application log.
 - It runs on SQLite and has been measured at about 100,000 chunks with random vectors, not run at scale. At that size, an executive's scope takes 296 ms to work out. PostgreSQL, and filtering inside the vector store, are the next steps ([scale](docs/architecture.md#scale)).
 - Answer quality was measured on my own questions over documents I wrote, with one model per run.
-
-## Quick start
-
-With Docker:
-
-```
-python -m scripts.make_secrets
-docker compose up --build
-```
-
-The first start seeds the fictional company and builds the index. The UI is then at http://127.0.0.1:8501. Sign in as any AcmeCorp person, for example `david@acmecorp.example`, with the password in `secrets/seed_password`. No model is set by default, so search works and answers need one ([choosing a model](#choosing-a-model)).
-
-Without Docker, see [Setup](#setup) below, then:
-
-```
-python -m scripts.seed
-python -m scripts.index build
-python -m scripts.run
-```
 
 ## Documentation
 
