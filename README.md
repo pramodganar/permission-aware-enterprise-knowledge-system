@@ -8,6 +8,7 @@ A question-answering system over internal company documents where a person can o
 ![Python 3.11](https://img.shields.io/badge/python-3.11-blue)
 ![Tests: 3,700+](https://img.shields.io/badge/tests-3%2C700%2B-brightgreen)
 ![Coverage ~99%](https://img.shields.io/badge/coverage-~99%25-brightgreen)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Most RAG examples put every document into one vector index, so the only thing between a sales employee and the executive pay policy is a line in the prompt asking the model not to tell. That isn't a security control: the model can be talked round, and it can't unsee what's in its context. Here, permissions are decided by ordinary code, from the database, before anything reaches the model. The model never sees what the person may not read, so there is nothing for it to leak.
 
@@ -289,3 +290,7 @@ pytest -m llm             # the real local model through Ollama; about a minute 
 Python 3.11, FastAPI, SQLAlchemy over SQLite, Argon2 password hashing, PyJWT, pypdf and python-docx, sentence-transformers with the `all-MiniLM-L6-v2` embedding model (and the `ms-marco-MiniLM-L6-v2` cross-encoder for optional reranking, off by default), FAISS, pydantic-settings, Streamlit and httpx for the UI. Ollama or Groq for answers. Docker and Compose, Caddy for HTTPS, GitHub Actions for CI. pytest, Hypothesis, ruff and mypy.
 
 PostgreSQL is the target database and isn't used yet. Libraries are added to the requirements files only when the part that needs them is built.
+
+## License
+
+[MIT](LICENSE). The AcmeCorp company, people and documents in `data/acmecorp` are fictional and were written for this project.
